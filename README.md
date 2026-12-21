@@ -1,0 +1,68 @@
+# guard-bash: a free safety hook for Claude Code
+
+`guard-bash` is a **PreToolUse hook** that stops Claude Code from running destructive shell commands, and asks you first
+before risky ones. It uses only the Python standard library (3.9+). It **fails closed**: if the hook cannot check a
+command, the command is denied.
+
+| Denied (blocked) | Asked first |
+|---|---|
+| `rm -rf /`, `~`, `*`, `.`, `..` (also with `sudo` and inside `&&` chains) | `git push` |
+| `git push --force` (use `--force-with-lease`), `git reset --hard`, `git clean -fdx`, `git checkout .` | `pip` / `npm` / `yarn install` |
+| `curl ... \| sh`, `wget ... \| python` | `npm publish`, `twine upload`, `cargo publish` |
+| `--no-verify` on commit, push, merge or rebase | reading `.env`, keys or credentials files |
+| `DROP TABLE`, `TRUNCATE TABLE`, `mkfs`, `dd of=/dev/...`, fork bombs, `shutdown` | `docker system prune` |
+| PowerShell `Remove-Item -Recurse` of a drive root, `format C:` | |
+
+## Install as a plugin (recommended)
+
+```
+/plugin marketplace add MAZ-HQ/guard-bash
+/plugin install guard-bash@maz-guardrails
+```
+
+The hook tries `python3`, then `python`. If neither works, it blocks the command (exit code 2), so a missing Python never
+means silently unprotected. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
+Claude to run `git reset --hard` in a test folder and seeing it refused.
+
+## Install manually
+
+1. Copy `plugins/guard-bash/hooks/` to `<project>/.claude/hooks/`.
+2. Merge `examples/settings.example.json` into `<project>/.claude/settings.json`.
+
+## Customise
+
+Create `<project>/.claude/guardrails.json` with a `"bash"` section:
+
+```json
+{ "bash": { "deny": [["regex", "reason"]], "ask": [["regex", "reason"]] } }
+```
+
+The section you provide replaces the built-in one. A broken file denies every command until you fix it (fail closed).
+
+## Test
+
+```
+python -m unittest discover -s tests
+```
+
+## Limits
+
+Hooks reduce risk. They are not a sandbox. A determined command can be written in a way no pattern matches. Keep backups
+and version control, and review what your tools do.
+
+## Want more than shell commands?
+
+The full **Guardrails Kit for Claude Code** ($12, one-time) adds:
+
+- `guard_files`, which blocks writes to `.env`, keys and protected paths, and blocks new text that contains secrets;
+- a tamper-evident, hash-chained log of every command with a verifier;
+- three skills: release gate, secret-safe integrations, evidence-preserving test runs;
+- 16 tests.
+
+It is sold by MAZ HQ on [itch.io](https://maz-hq.itch.io/guardrails-kit-claude-code) and
+[Whop](https://whop.com/maz-hq/guardrails-kit-claude-code/). This repository stays free and complete on its own.
+
+---
+
+Not affiliated with or endorsed by Anthropic. "Claude" and "Claude Code" are Anthropic's names, used here only to
+describe compatibility.
