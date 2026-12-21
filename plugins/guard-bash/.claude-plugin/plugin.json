@@ -1,10 +1,18 @@
 {
   "name": "guard-bash",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PreToolUse hook that denies destructive shell commands and asks before risky ones. Python standard library only; fails closed.",
-  "author": { "name": "MAZ HQ" },
+  "author": {
+    "name": "MAZ HQ"
+  },
   "homepage": "https://github.com/MAZ-HQ/guard-bash",
   "repository": "https://github.com/MAZ-HQ/guard-bash",
   "license": "MIT",
-  "keywords": ["claude-code", "hooks", "safety", "guardrails", "bash"]
+  "keywords": [
+    "claude-code",
+    "hooks",
+    "safety",
+    "guardrails",
+    "bash"
+  ]
 }
