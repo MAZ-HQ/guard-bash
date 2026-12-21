@@ -20,9 +20,12 @@ command, the command is denied.
 /plugin install guard-bash@maz-guardrails
 ```
 
-Version 1.0.1. Requires Claude Code 2.1.295 or later. The hook tries `python3`, then `python`. It uses `"onFailure":
-"block"`: if Python is missing or the hook cannot start, crashes or times out, the command is blocked, never silently
-allowed. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
+Version 1.0.1. Requires Claude Code 2.1.295 or later. The hook tries `python3`, then `python`, and uses
+`"onFailure": "block"`: if Python is missing or the hook cannot start or times out, the command is blocked.
+
+**Known limitation (independent review, 22 Dec 2026):** if the hook crashes after reading its input, the `python`
+fallback can receive empty input and let that call through unchecked. A fix is in progress; until then, treat this hook
+as an extra safety layer, not your only one. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
 Claude to run `git reset --hard` in a test folder and seeing it refused.
 
 ## Install manually
