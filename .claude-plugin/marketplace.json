@@ -1,15 +1,24 @@
 {
   "name": "maz-guardrails",
   "description": "Free safety hooks for Claude Code from MAZ HQ",
-  "owner": { "name": "MAZ HQ", "url": "https://whop.com/maz-hq/" },
+  "owner": {
+    "name": "MAZ HQ",
+    "url": "https://whop.com/maz-hq/"
+  },
   "plugins": [
     {
       "name": "guard-bash",
       "source": "./plugins/guard-bash",
       "description": "Blocks rm -rf of roots, force pushes, git reset --hard, curl | sh and other destructive shell commands; asks before git push and installs.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "security",
-      "tags": ["safety", "hooks", "guardrails", "bash", "git"]
+      "tags": [
+        "safety",
+        "hooks",
+        "guardrails",
+        "bash",
+        "git"
+      ]
     }
   ]
 }
