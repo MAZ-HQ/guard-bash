@@ -87,11 +87,16 @@ class PluginFiles(unittest.TestCase):
         (cmd,) = group["hooks"]
         self.assertIn("${CLAUDE_PLUGIN_ROOT}/hooks/guard_bash.py", cmd["command"])
         self.assertTrue(cmd["command"].endswith("|| exit 2"))   # no working Python: blocked, never unprotected
+        self.assertEqual(cmd.get("onFailure"), "block")   # cannot start, crash or timeout: blocked
+        self.assertEqual(cmd.get("timeout"), 30)
         self.assertTrue(HOOK.is_file() and (PLUGIN / "hooks" / "_common.py").is_file())
 
     def test_manual_settings_example_parses(self) -> None:
         s = json.loads((ROOT / "examples" / "settings.example.json").read_text("utf-8"))
         self.assertIn("guard_bash.py", json.dumps(s))
+        h = s["hooks"]["PreToolUse"][0]["hooks"][0]
+        self.assertEqual(h.get("onFailure"), "block")
+        self.assertTrue(h["command"].endswith("|| exit 2"))
 
 
 if __name__ == "__main__":
