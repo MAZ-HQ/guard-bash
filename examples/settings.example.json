@@ -7,7 +7,8 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py\" || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_bash.py\" || exit 2",
-            "timeout": 15
+            "timeout": 30,
+            "onFailure": "block"
           }
         ]
       }
