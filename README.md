@@ -20,8 +20,9 @@ command, the command is denied.
 /plugin install guard-bash@maz-guardrails
 ```
 
-The hook tries `python3`, then `python`. If neither works, it blocks the command (exit code 2), so a missing Python never
-means silently unprotected. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
+Version 1.0.1. Requires Claude Code 2.1.295 or later. The hook tries `python3`, then `python`. It uses `"onFailure":
+"block"`: if Python is missing or the hook cannot start, crashes or times out, the command is blocked, never silently
+allowed. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
 Claude to run `git reset --hard` in a test folder and seeing it refused.
 
 ## Install manually
