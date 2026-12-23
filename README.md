@@ -1,8 +1,8 @@
 # guard-bash: a free safety hook for Claude Code
 
 `guard-bash` is a **PreToolUse hook** that stops Claude Code from running destructive shell commands, and asks you first
-before risky ones. It uses only the Python standard library (3.9+). It **fails closed**: if the hook cannot check a
-command, the command is denied.
+before risky ones. It uses only the Python standard library (3.9+). It is designed to block when it
+cannot check a command, but version 1.0.1 has a known gap: see the limitation below.
 
 | Denied (blocked) | Asked first |
 |---|---|
@@ -26,7 +26,7 @@ Version 1.0.1. Requires Claude Code 2.1.295 or later. The hook tries `python3`, 
 **Known limitation (independent review, 22 Dec 2026):** if the hook crashes after reading its input, the `python`
 fallback can receive empty input and let that call through unchecked. A fix is in progress; until then, treat this hook
 as an extra safety layer, not your only one. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
-Claude to run `git reset --hard` in a test folder and seeing it refused.
+Claude to run `echo git reset --hard` (it only prints text) and seeing it refused.
 
 ## Install manually
 
@@ -41,7 +41,7 @@ Create `<project>/.claude/guardrails.json` with a `"bash"` section:
 { "bash": { "deny": [["regex", "reason"]], "ask": [["regex", "reason"]] } }
 ```
 
-The section you provide replaces the built-in one. A broken file denies every command until you fix it (fail closed).
+The section you provide replaces the built-in one. A broken file denies every command until you fix it.
 
 ## Test
 
