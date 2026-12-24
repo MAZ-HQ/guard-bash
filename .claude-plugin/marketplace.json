@@ -1,24 +1,9 @@
 {
   "name": "maz-guardrails",
-  "description": "Free safety hooks for Claude Code from MAZ HQ",
+  "description": "Suspended on 24 December 2026: no plugins are offered. See the README.",
   "owner": {
     "name": "MAZ HQ",
     "url": "https://whop.com/maz-hq/"
   },
-  "plugins": [
-    {
-      "name": "guard-bash",
-      "source": "./plugins/guard-bash",
-      "description": "Blocks rm -rf of roots, force pushes, git reset --hard, curl | sh and other destructive shell commands; asks before git push and installs.",
-      "version": "1.0.1",
-      "category": "security",
-      "tags": [
-        "safety",
-        "hooks",
-        "guardrails",
-        "bash",
-        "git"
-      ]
-    }
-  ]
+  "plugins": []
 }
