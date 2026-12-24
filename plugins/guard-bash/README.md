@@ -1,16 +1,13 @@
 # guard-bash
 
-A PreToolUse hook for Claude Code that denies destructive shell commands (`rm -rf` of roots, force push,
-`git reset --hard`, `curl | sh`, `--no-verify`, `DROP TABLE` and more) and asks you before `git push`, package installs and
-publishing. It runs locally, makes no network requests, stores nothing and uses only the Python 3.9+ standard library.
-
-Install:
-
-```
-/plugin marketplace add MAZ-HQ/guard-bash
-/plugin install guard-bash@maz-guardrails
-```
-
-If the hook cannot check a command, or Python is missing, the command is blocked. Add your own rules in
-`<project>/.claude/guardrails.json`. Hooks reduce risk; they are not a sandbox. Full instructions are in the README at
-the root of this repository.
+> **SUSPENDED on 24 December 2026. Do not install.** Confirmed security defects affect every published version, including
+> 1.0.1, and no fix is planned at present.
+>
+> **If you use it:** remove it (`/plugin uninstall guard-bash@maz-guardrails`, or delete its entry from `.claude/settings.json`)
+> and do not rely on it to stop dangerous commands. A guard that crashes can let a command through unchecked, most forms of a
+> PowerShell drive delete are not caught, and shell commands can change the hook's own files.
+>
+> **If you use the paid Guardrails Kit:** if a command you ran ever contained a private key, delete
+> `.claude/evidence/ledger.jsonl` in that project and replace that key.
+>
+> The code stays here for reference only.
