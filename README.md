@@ -1,5 +1,17 @@
 # guard-bash: a free safety hook for Claude Code
 
+> **SUSPENDED on 24 December 2026. Do not install.** Confirmed security defects affect every published version, including
+> 1.0.1, and no fix is planned at present.
+>
+> **If you use it:** remove it (`/plugin uninstall guard-bash@maz-guardrails`, or delete its entry from `.claude/settings.json`)
+> and do not rely on it to stop dangerous commands. A guard that crashes can let a command through unchecked, most forms of a
+> PowerShell drive delete are not caught, and shell commands can change the hook's own files.
+>
+> **If you use the paid Guardrails Kit:** if a command you ran ever contained a private key, delete
+> `.claude/evidence/ledger.jsonl` in that project and replace that key.
+>
+> The code stays here for reference only.
+
 `guard-bash` is a **PreToolUse hook** that stops Claude Code from running destructive shell commands, and asks you first
 before risky ones. It uses only the Python standard library (3.9+). It is designed to block when it
 cannot check a command, but version 1.0.1 has a known gap: see the limitation below.
@@ -13,27 +25,13 @@ cannot check a command, but version 1.0.1 has a known gap: see the limitation be
 | `DROP TABLE`, `TRUNCATE TABLE`, `mkfs`, `dd of=/dev/...`, fork bombs, `shutdown` | `docker system prune` |
 | PowerShell `Remove-Item -Recurse -Force C:\` in that order, `format C:` | |
 
-## Install as a plugin (recommended)
+## Known limitations
 
-```
-/plugin marketplace add MAZ-HQ/guard-bash
-/plugin install guard-bash@maz-guardrails
-```
-
-Version 1.0.1. Requires Claude Code 2.1.295 or later. The hook tries `python3`, then `python`, and uses
-`"onFailure": "block"`: if Python is missing or the hook cannot start or times out, the command is blocked.
-
-**Known limitations (updated 24 Dec 2026):** if the hook crashes after reading its input, the `python`
+If the hook crashes after reading its input, the `python`
 fallback can receive empty input and let that call through unchecked. An independent review found the first
 attempt at a fix not ready for release. The PowerShell delete check covers only the order shown above: other orders, quoted
 paths and `ri` are not caught. The hook does not stop shell commands from changing its own files or settings. Treat it as an
-extra safety layer, not your only one. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
-Claude to run `echo git reset --hard` (it only prints text) and seeing it refused.
-
-## Install manually
-
-1. Copy `plugins/guard-bash/hooks/` to `<project>/.claude/hooks/`.
-2. Merge `examples/settings.example.json` into `<project>/.claude/settings.json`.
+extra safety layer, not your only one.
 
 ## Customise
 
@@ -56,19 +54,3 @@ python -m unittest discover -s tests
 Hooks reduce risk. They are not a sandbox. A determined command can be written in a way no pattern matches. Keep backups
 and version control, and review what your tools do.
 
-## Want more than shell commands?
-
-The full **Guardrails Kit for Claude Code** ($12, one-time) adds:
-
-- `guard_files`, which blocks writes to `.env`, keys and protected paths, and blocks new text that contains secrets;
-- a hash-chained log of shell commands, with a verifier that detects changes to earlier entries (not to the last one);
-- three skills: release gate, secret-safe integrations, evidence-preserving test runs;
-- 16 tests.
-
-It is sold by MAZ HQ on [itch.io](https://maz-hq.itch.io/guardrails-kit-claude-code) and
-[Whop](https://whop.com/maz-hq/guardrails-kit-claude-code/). This repository stays free and complete on its own.
-
----
-
-Not affiliated with or endorsed by Anthropic. "Claude" and "Claude Code" are Anthropic's names, used here only to
-describe compatibility.
