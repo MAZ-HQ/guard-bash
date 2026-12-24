@@ -11,7 +11,7 @@ cannot check a command, but version 1.0.1 has a known gap: see the limitation be
 | `curl ... \| sh`, `wget ... \| python` | `npm publish`, `twine upload`, `cargo publish` |
 | `--no-verify` on commit, push, merge or rebase | reading `.env`, keys or credentials files |
 | `DROP TABLE`, `TRUNCATE TABLE`, `mkfs`, `dd of=/dev/...`, fork bombs, `shutdown` | `docker system prune` |
-| PowerShell `Remove-Item -Recurse` of a drive root, `format C:` | |
+| PowerShell `Remove-Item -Recurse -Force C:\` in that order, `format C:` | |
 
 ## Install as a plugin (recommended)
 
@@ -23,9 +23,11 @@ cannot check a command, but version 1.0.1 has a known gap: see the limitation be
 Version 1.0.1. Requires Claude Code 2.1.295 or later. The hook tries `python3`, then `python`, and uses
 `"onFailure": "block"`: if Python is missing or the hook cannot start or times out, the command is blocked.
 
-**Known limitation (independent review, 22 Dec 2026):** if the hook crashes after reading its input, the `python`
-fallback can receive empty input and let that call through unchecked. A fix is in progress; until then, treat this hook
-as an extra safety layer, not your only one. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
+**Known limitations (updated 24 Dec 2026):** if the hook crashes after reading its input, the `python`
+fallback can receive empty input and let that call through unchecked. An independent review found the first
+attempt at a fix not ready for release. The PowerShell delete check covers only the order shown above: other orders, quoted
+paths and `ri` are not caught. The hook does not stop shell commands from changing its own files or settings. Treat it as an
+extra safety layer, not your only one. On Windows, Claude Code must be running hooks through Git Bash; check it once by asking
 Claude to run `echo git reset --hard` (it only prints text) and seeing it refused.
 
 ## Install manually
@@ -59,7 +61,7 @@ and version control, and review what your tools do.
 The full **Guardrails Kit for Claude Code** ($12, one-time) adds:
 
 - `guard_files`, which blocks writes to `.env`, keys and protected paths, and blocks new text that contains secrets;
-- a tamper-evident, hash-chained log of every command with a verifier;
+- a hash-chained log of shell commands, with a verifier that detects changes to earlier entries (not to the last one);
 - three skills: release gate, secret-safe integrations, evidence-preserving test runs;
 - 16 tests.
 
